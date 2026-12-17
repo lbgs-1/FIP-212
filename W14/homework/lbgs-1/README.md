@@ -7,7 +7,7 @@
 | 研讨课 | 交付物 |
 |:---|:---|
 | 一、图的建模与遍历 | [`graph_traverse.py`](graph_traverse.py)、`course_graph.jpg`、`friends_graph.jpg` |
-| 二、Prim 与 Dijkstra | [`prim.py`](prim.py)、[`dijkstra.py`](dijkstra.py)、`prim_table.jpg`、`dijkstra_table.jpg` |
+| 二、Prim 与 Dijkstra | [`prim.py`](prim.py)、[`dijkstra.py`](dijkstra.py)、`fiber_graph.jpg`、`prim_table.jpg`、`dijkstra_table.jpg` |
 
 所有输出都来自本机真实运行（Python 3.12，只用标准库 `heapq`、`deque`、`collections`）。
 
@@ -100,6 +100,10 @@ count += 1                                                   # 补全②：外�
 **思考：K 是一个孤立顶点，被数成一个分量合理吗？** 合理。连通分量的定义就是"互相能到达的极大顶点集合"，K 没有任何边、只能到达自己，自然自成一个「一个人的圈子」；外层循环遍历每个顶点时，扫到 K 发现未访问就开始一次 DFS，计为一个分量。
 
 ## 5. 研讨课二 项目 A：Prim 最小生成树
+
+![光纤网络手绘参考布局](fiber_graph.jpg)
+
+画图布局：A 左下、B 左上、E 右上、D 右下，C 在内部偏左、F 在内部偏右，这样 10 条边 **一条都不交叉**；边上标权值，红色粗线是 MST 的 5 条边，橙色虚线是会被懒删除丢弃的 3 条过时边。
 
 ![Prim 手动模拟过程表](prim_table.jpg)
 
