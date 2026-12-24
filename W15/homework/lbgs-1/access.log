@@ -1,0 +1,9 @@
+INFO user-login
+ERROR db-timeout
+INFO page-view
+ERROR auth-failed
+INFO user-logout
+ERROR db-timeout
+ERROR db-timeout
+INFO page-view
+ERROR auth-failed

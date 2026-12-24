@@ -1,0 +1,85 @@
+﻿== functional_workshop.py ==
+== 任务 1A：显式循环 → 推导式 → map/filter ==
+显式循环 : [10, 13, 16, 19, 22, 25, 28, 31, 34, 37] | type = list
+推导式   : [10, 13, 16, 19, 22, 25, 28, 31, 34, 37] | type = list
+map 原始 : <map object at 0x0000013876BB5180> | type = map
+list(map): [10, 13, 16, 19, 22, 25, 28, 31, 34, 37] | type = list
+
+== 任务 1B：边权筛选 ==
+chosen = ['A-B', 'B-C', 'B-D', 'A-D']
+
+== 任务 1C：推导式 → 显式循环 ==
+推导式   : [1, 9, 25, 49, 81]
+显式循环 : [1, 9, 25, 49, 81]
+
+== 任务 2a：无限斐波那契 ==
+前 6 次 next() 的 (a, b) 手工模拟（用生成器帧里的局部变量核对）：
+  第 1 次 next(): 得到 0，此时 (a, b) = (0, 1)
+  第 2 次 next(): 得到 1，此时 (a, b) = (1, 1)
+  第 3 次 next(): 得到 1，此时 (a, b) = (1, 2)
+  第 4 次 next(): 得到 2，此时 (a, b) = (2, 3)
+  第 5 次 next(): 得到 3，此时 (a, b) = (3, 5)
+  第 6 次 next(): 得到 5，此时 (a, b) = (5, 8)
+前 10 项 islice(fib_gen(), 10): [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+g = fib_gen(); 第一次 list(islice(g, 5)) : [0, 1, 1, 2, 3]
+               第二次 list(islice(g, 5)) : [5, 8, 13, 21, 34]
+→ 第二次拿到的是第 6–10 项（[5, 8, 13, 21, 34]），不是前 5 个：生成器只能消费一次
+
+== 任务 2b：StringIO 流式日志管道 ==
+counts = {'db-timeout': 3, 'auth-failed': 2}
+
+== 任务 3：无限素数流 ==
+list(islice(primes(), 10)) = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+primes() 是生成器对象: generator | 没有 islice 就会无限跑下去
+
+== pure_function.py ==
+== 研讨二 任务 1：sort / sorted 与纯函数审判 ==
+a.sort()  → None
+a         → [1, 2, 3]
+sorted(a) → [1, 2, 3]
+a         → [3, 1, 2]
+
+连续调用 f2(1) 两次： 1 2 （total 全局状态被改，所以不一样）
+after f3(xs): xs = [1, 2, 3] ← 原列表被原地改掉了（副作用）
+after f4(ys): ys = [3, 1, 2] | 返回 [1, 2, 3] ← 原列表没被动
+f5() 同样没有参数，两次返回： 'aaa' 'bbb' ← 依赖外部输入，不纯
+
+== 研讨二 任务 2：with open 真文件 ==
+access.log counts = {'db-timeout': 3, 'auth-failed': 2}
+
+反例：把 for 放到 with 外面 → 报错原文：
+Traceback (most recent call last):
+  File "C:\Users\36287\FIP-212\W15\homework\lbgs-1\pure_function.py", line 104, in task2
+    count_errors_outside('access.log')
+  File "C:\Users\36287\FIP-212\W15\homework\lbgs-1\pure_function.py", line 81, in count_errors_outside
+    for e in errors:                          # ← 在 with 外面才消费
+             ^^^^^^
+  File "C:\Users\36287\FIP-212\W15\homework\lbgs-1\pure_function.py", line 80, in <genexpr>
+    errors = (line for line in lines if 'ERROR' in line)
+                               ^^^^^
+  File "C:\Users\36287\FIP-212\W15\homework\lbgs-1\pure_function.py", line 79, in <genexpr>
+    lines = (line.strip() for line in f)
+                                      ^
+ValueError: I/O operation on closed file.
+
+块内 raise 后 f.closed = True → with 保证异常时也自动关闭文件
+
+fox.txt 词频 = {'the': 2, 'quick': 1, 'brown': 1, 'fox': 2, 'jumps': 1, 'over': 1, 'lazy': 1, 'dog': 1}
+'the' 出现次数 = 2 | 'fox' 出现次数 = 2
+
+== 研讨二 任务 3：函数式改写 ==
+3A ranks  = [95, 88, 72, 72, 60]
+3A scores = [88, 72, 95, 72, 60] （原表未动）
+3B 第一次 list(g) = [0, 1, 4, 9, 16]
+3B 第二次 list(g) = []
+3C reduce 阶乘 = 120
+3C reduce 拼接 = FIP
+
+3D 先手推再看输出（AI 原代码）：
+print(ranks)  → None
+print(scores) → [95, 88, 72, 72, 60]
+修正：ranks = sorted(scores, reverse=True) → [95, 88, 72, 72, 60]
+
+变式：别名事故对照
+bad = [[0, 99, 0, 0, 0, 0], [0, 99, 0, 0, 0, 0], [0, 99, 0, 0, 0, 0], [0, 99, 0, 0, 0, 0]]
+ok  = [[0, 99, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
